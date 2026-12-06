@@ -1,21 +1,20 @@
 schema_version: 1
 
 context:
-  name: pynose
   version: "1.5.6"
 
 package:
-  name: ${{ name|lower }}
+  name: pynose
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/pynose-${{ version }}.tar.gz
+  url: https://pypi.org/packages/source/p/pynose/pynose-${{ version }}.tar.gz
   sha256: 7b017c59d6dd6236b58ba051e015d29e44d1321cf41e6132cfcbad42209c586a
 
 build:
   number: 0
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  script: ${{ PYTHON }} -m pip install . -vv
   python:
     entry_points:
       - nosetests = nose.core:run_exit
@@ -34,7 +33,9 @@ tests:
   - python:
       imports:
         - nose
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
       pip_check: true
   - requirements:
       run:
